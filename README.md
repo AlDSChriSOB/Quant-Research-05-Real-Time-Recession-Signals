@@ -1,2 +1,13 @@
-# Quant-Research-05-Real-Time-Recession-Signals
-Historical recession alerts with actual archived macro data vintages.
+# R05 | Real-Time Recession Signals
+
+**Research question.** How much do revised data versus genuinely contemporaneous unemployment snapshots affect a fixed historical recession alert?
+
+**Inputs and timing.** [Philadelphia Fed RUC archived vintages](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ruc), with quarterly snapshots of monthly seasonally adjusted unemployment around the middle of February, May, August and November. Only data included in the snapshot and dated before its origin may enter the alert. FRED's [USREC](https://fred.stlouisfed.org/series/USREC) supplies the ex-post NBER-based evaluation label; it is never a predictor. The forward label is whether any of the following three calendar months are in recession, not necessarily a new recession onset. Require complete three-month follow-up for all comparisons.
+
+**Method.** Take the last available three-month mean unemployment rate minus the minimum of preceding twelve three-month means, provided all 15 underlying observations are available and consecutive. Alert at a prespecified 0.50 percentage-point threshold. Score archived vintages vs the latest vintage in the source snapshot intersected with the exact same observation cutoff, plus an always-no-alert baseline. Report separate same-origin and forward classification, both with era breakdowns.
+
+**Result.** 223 paired origins (February 1970–August 2025). The two data vintages disagree on two alert decisions. The genuine-vintage same-origin classifier found 19 of 29 recession origins (65.5% recall), with 34 false alerts (35.8% precision); the forward three-month variant found 17 of 33 positive origins with 36 false alerts. Revision effect is descriptive and not an uncertainty-adjusted causal estimate.
+
+**Caveats.** Historical data were genuinely available at quarterly vintage times, but this rule and threshold are applied retrospectively to periods before the rule was proposed. The 0.50-point trigger is not independently tuned or validated as a prospective national forecasting service, and this is not a monthly Sahm Rule replication. Overlapping outcomes and serial dependence make standard independent-sample inference inappropriate. No live recession declaration is made.
+
+**Reproduce.** Open index.html offline and inspect derived CSVs; raw vintage levels are not distributed here. With Python 3.10+ and requirements.txt, run `python run.py --download` to obtain the exact hash-locked snapshot. If the official endpoint now serves a different workbook, reproduce with the archived bytes in ignored .raw; do not confuse another vintage with the published evaluation. `python -m unittest discover -v` verifies timing, paired evaluation and derived results.

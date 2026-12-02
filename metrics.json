@@ -1,0 +1,32 @@
+{
+  "origins": 223,
+  "first_origin": "1970-02",
+  "last_origin": "2025-08",
+  "vintage_vs_revised_alert_flips": 2,
+  "nowcast_vintage": {
+    "window": "Overall",
+    "target": "target_origin_month",
+    "signal": "vintage_signal",
+    "origins": 223,
+    "tp": 19,
+    "fp": 34,
+    "tn": 160,
+    "fn": 10,
+    "precision": 0.35849,
+    "recall": 0.65517,
+    "specificity": 0.82474
+  },
+  "forward_vintage": {
+    "window": "Overall",
+    "target": "target_next_three",
+    "signal": "vintage_signal",
+    "origins": 223,
+    "tp": 17,
+    "fp": 36,
+    "tn": 154,
+    "fn": 16,
+    "precision": 0.32075,
+    "recall": 0.51515,
+    "specificity": 0.81053
+  }
+}
